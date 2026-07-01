@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrthoNow – Orthopaedic Consultation Bangalore</title>
+
+  <!-- GTM Snippet (replace GTM-XXXXXXX with real container ID) -->
+  <!-- Commented out for development - uncomment with valid GTM ID -->
+  <!--
+  <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-XXXXXXX');
+  </script>
+  -->
+
+  <!-- Global dataLayer init — must come before GTM -->
+  <script>window.dataLayer = window.dataLayer || [];</script>
+
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fff;
+      color: #1a1a2e;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Main Content ── */
+    .page-wrapper {
+      flex: 1;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 60px;
+    }
+
+    /* ── Header ── */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 50px;
+    }
+    .brand-logo {
+      width: 36px; height: 36px;
+      background: #0077cc;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: 16px;
+    }
+    .brand-name { font-size: 18px; font-weight: 700; color: #0077cc; }
+
+    /* ── Hero Section ── */
+    .hero-section {
+      text-align: center;
+      margin-bottom: 40px;
+      max-width: 600px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: #e8f4ff;
+      color: #0077cc;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      color: #1a1a2e;
+    }
+    .hero-sub {
+      font-size: 15px;
+      color: #666;
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    /* ── Form Card ── */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      padding: 32px 28px;
+      width: 100%;
+      max-width: 420px;
+      margin-bottom: 40px;
+    }
+
+    /* ── Form ── */
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      border: 1.5px solid #dde1e7;
+      border-radius: 8px;
+      font-size: 15px;
+      color: #1a1a2e;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus { border-color: #0077cc; }
+    .form-input.error { border-color: #dc3545; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: #0077cc;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      transition: background 0.2s, transform 0.1s;
+      margin-bottom: 14px;
+    }
+    .btn-submit:hover { background: #005fa3; }
+    .btn-submit:active { transform: scale(0.99); }
+
+    .error-msg {
+      font-size: 12px;
+      color: #dc3545;
+      margin-top: -12px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    /* ── CTA Alternatives ── */
+    .alt-cta {
+      display: flex;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .btn-call, .btn-whatsapp {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .btn-call { background: #f0f8ff; color: #0077cc; border: 1.5px solid #b3d9f7; }
+    .btn-whatsapp { background: #e8f9f0; color: #1a9e57; border: 1.5px solid #b2e5cc; }
+    .btn-call:hover, .btn-whatsapp:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    /* ── Thank You State ── */
+    .thank-you {
+      text-align: center;
+      padding: 20px 10px;
+    }
+    .thank-you .check-icon {
+      font-size: 48px;
+      margin-bottom: 14px;
+    }
+    .thank-you h2 { font-size: 20px; margin-bottom: 8px; color: #0077cc; }
+    .thank-you p  { font-size: 14px; color: #555; line-height: 1.6; }
+
+    /* ── Footer ── */
+    .footer {
+      background: #f8f9fa;
+      border-top: 1px solid #eee;
+      padding: 32px 20px;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .trust-bar {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #ddd;
+    }
+    .trust-item {
+      font-size: 13px;
+      color: #666;
+      text-align: center;
+    }
+    .trust-item strong { 
+      display: block; 
+      font-size: 16px; 
+      color: #0077cc;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .footer-copyright {
+      font-size: 12px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- GTM noscript fallback -->
+  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+      height="0" width="0" style="display:none;visibility:hidden"></iframe>
+  </noscript>
+
+  <div class="page-wrapper">
+
+    <!-- Brand -->
+    <div class="brand">
+      <div class="brand-logo">O</div>
+      <span class="brand-name">OrthoNow</span>
+    </div>
+
+    <!-- Hero Section (Minimal) -->
+    <div class="hero-section">
+      <span class="hero-tag">Free Consultation</span>
+      <h1>Expert Orthopaedic Care</h1>
+      <p class="hero-sub">Get relief from pain in under 24 hours</p>
+    </div>
+
+    <!-- Consultation Form Card -->
+    <div class="card">
+      <!-- Consultation Form -->
+      <form id="consultationForm" novalidate>
+        <label class="form-label" for="name">Your Name</label>
+        <input
+          class="form-input" type="text" id="name"
+          placeholder="e.g. Akhil Sharma" autocomplete="name" required
+        />
+        <div class="error-msg" id="nameError">Please enter your full name.</div>
+
+        <label class="form-label" for="phone">Phone Number</label>
+        <input
+          class="form-input" type="tel" id="phone"
+          placeholder="10-digit mobile number" autocomplete="tel" required
+        />
+        <div class="error-msg" id="phoneError">Please enter a valid 10-digit number.</div>
+
+        <button class="btn-submit" type="submit">Book Free Consultation</button>
+      </form>
+
+      <!-- Alternative CTAs -->
+      <div class="alt-cta">
+        <button class="btn-call" type="button" id="callBtn">📞 Call Now</button>
+        <a class="btn-whatsapp" href="https://wa.me/918000000000" target="_blank" rel="noopener" id="waBtn">💬 WhatsApp</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer with Trust Indicators -->
+  <footer class="footer">
+    <div class="trust-bar">
+      <div class="trust-item">
+        <strong>10,000+</strong>
+        Patients treated
+      </div>
+      <div class="trust-item">
+        <strong>9</strong>
+        Clinics
+      </div>
+      <div class="trust-item">
+        <strong>15+</strong>
+        Doctors
+      </div>
+      <div class="trust-item">
+        <strong>4.8★</strong>
+        Google Rating
+      </div>
+    </div>
+    <div class="footer-copyright">
+      &copy; 2026 OrthoNow &middot; Bangalore &middot; All rights reserved
+    </div>
+  </footer>
+
+  <!-- ──────────────────────────────────────────
+       TRACKING — Task 1 aligned dataLayer pushes
+       ────────────────────────────────────────── -->
+  <script>
+    // ── Utility ──────────────────────────────
+    function generateEventId() {
+      return 'evt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function getTimestamp() {
+      return new Date().toISOString();
+    }
+
+    function getBaseFields() {
+      return {
+        event_id:      generateEventId(),
+        page_location: window.location.href,
+        timestamp:     getTimestamp()
+      };
+    }
+
+    // ── Form Validation ───────────────────────
+    function validateName(value) {
+      return value.trim().length >= 2;
+    }
+
+    function validatePhone(value) {
+      return /^[6-9]\d{9}$/.test(value.trim());
+    }
+
+    function setError(inputId, errorId, show) {
+      var input = document.getElementById(inputId);
+      var msg   = document.getElementById(errorId);
+      if (show) {
+        input.classList.add('error');
+        msg.style.display = 'block';
+      } else {
+        input.classList.remove('error');
+        msg.style.display = 'none';
+      }
+    }
+
+    // ── Consultation Form Submit ──────────────
+    document.getElementById('consultationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      var name  = document.getElementById('name').value.trim();
+      var phone = document.getElementById('phone').value.trim();
+
+      var nameValid  = validateName(name);
+      var phoneValid = validatePhone(phone);
+
+      setError('name',  'nameError',  !nameValid);
+      setError('phone', 'phoneError', !phoneValid);
+
+      // Only push AFTER validation passes (Task 1 requirement)
+      if (!nameValid || !phoneValid) return;
+
+      var params = new URLSearchParams(window.location.search);
+      window.dataLayer.push(Object.assign(getBaseFields(), {
+        event:         'consultation_form_submitted',
+        user_name:     name,
+        phone:         phone,
+        source:        'landing_page',
+        campaign_name: (params.get('utm_campaign') || 'direct')
+      }));
+
+      // Replace form with confirmation
+      this.innerHTML =
+        '<div class="thank-you">' +
+        '  <div class="check-icon">&#10003;</div>' +
+        '  <h2>Booking Confirmed!</h2>' +
+        '  <p>Thank you, <strong>' + name + '</strong>!<br>' +
+        '     Our team will call you on <strong>' + phone + '</strong> within 30 minutes.</p>' +
+        '</div>';
+    });
+
+    // ── Call Now Click ────────────────────────
+    document.getElementById('callBtn').addEventListener('click', function(e) {
+      e.preventDefault();
+      window.dataLayer.push(Object.assign(getBaseFields(), {
+        event:       'call_now_clicked',
+        clinic_name: 'OrthoNow Bangalore',
+        device_type: /Mobi|Android/i.test(navigator.userAgent) ? 'mobile' : 'desktop'
+      }));
+      // Initiate the call
+      setTimeout(function() {
+        window.location.href = 'tel:+918000000000';
+      }, 100);
+    });
+
+    // ── WhatsApp Click ────────────────────────
+    document.getElementById('waBtn').addEventListener('click', function() {
+      var params = new URLSearchParams(window.location.search);
+      window.dataLayer.push(Object.assign(getBaseFields(), {
+        event:         'whatsapp_clicked',
+        campaign_name: (params.get('utm_campaign') || 'direct'),
+        device_type:   /Mobi|Android/i.test(navigator.userAgent) ? 'mobile' : 'desktop'
+      }));
+    });
+
+    // ── Scroll Depth (50%) ────────────────────
+    var scrollFired = false;
+    window.addEventListener('scroll', function() {
+      if (scrollFired) return;
+      var scrolled = window.scrollY + window.innerHeight;
+      var total    = document.documentElement.scrollHeight;
+      if (scrolled / total >= 0.5) {
+        scrollFired = true;
+        window.dataLayer.push(Object.assign(getBaseFields(), {
+          event:        'blog_scroll_50',
+          article_name: document.title,
+          scroll_depth: '50%'
+        }));
+      }
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
